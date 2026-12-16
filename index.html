@@ -162,14 +162,13 @@
         <!-- Cover Column -->
         <div class="md:col-span-4 flex flex-col items-center">
           <div id="igc-frame" class="book-frame relative w-52 sm:w-56 aspect-[2/3] overflow-hidden border border-brass/30 bg-[#1c080a]">
-            <!-- Real cover image (displays automatically when in-good-company-cover.jpg is in the same folder) -->
-            <img src="in-good-company-cover.jpg" alt="In Good Company by Julie Ryan book cover" class="absolute inset-0 w-full h-full object-cover z-20" onerror="this.style.display='none'" />
+            <!-- Real cover image (toggles between in-good-company-hardback.jpg and in-good-company-paperback.jpg) -->
+            <img id="igc-real-cover" src="in-good-company-hardback.jpg" alt="In Good Company by Julie Ryan book cover" class="absolute inset-0 w-full h-full object-cover z-20" onerror="this.style.display='none'" />
 
-            <!-- Bespoke Edition Preview Cover (Hardback Crimson / Paperback Stone) -->
+            <!-- Bespoke Edition Preview Cover (Fallback if images aren't found) -->
             <div id="igc-css-cover" class="w-full h-full flex flex-col justify-between p-5 text-center relative transition-colors duration-300 bg-gradient-to-b from-[#2b090d] via-[#170507] to-[#26080c] text-[#e8dfd5]">
               <div class="spine-crease absolute inset-0 pointer-events-none"></div>
               <div class="absolute inset-2 border border-brass/35 pointer-events-none"></div>
-              <!-- Vertical red line accent -->
               <div class="absolute top-0 bottom-0 right-[26%] w-[1.5px] bg-[#9c1c26]/80 pointer-events-none"></div>
 
               <div class="relative z-10 pt-2">
@@ -183,7 +182,6 @@
                 <h3 class="font-sans text-2xl sm:text-[26px] tracking-[0.2em] font-light leading-tight uppercase">
                   IN<br />GOOD<br />COMPANY
                 </h3>
-                <!-- Keyhole Silhouette -->
                 <div class="mx-auto mt-3 w-7 flex flex-col items-center">
                   <div class="w-4 h-4 rounded-full bg-[#090405] border border-[#9c1c26]/60 shadow-[0_0_10px_rgba(180,30,45,0.5)]"></div>
                   <div class="w-5 h-6 -mt-1 bg-[#090405] border-x border-b border-[#9c1c26]/60" style="clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);"></div>
@@ -270,9 +268,7 @@
             <div class="w-full h-full bg-gradient-to-b from-[#3d2514] via-[#2b190e] to-[#170d07] p-4 flex flex-col justify-between items-center text-center relative">
               <div class="spine-crease absolute inset-0 pointer-events-none"></div>
 
-              <!-- Pub Sign Plaque -->
               <div class="relative z-10 w-full mt-1 rounded-t-full border-2 border-brass/80 bg-pubgreen px-2 pt-3 pb-2 shadow-lg">
-                <!-- Union Jack Mini Emblem -->
                 <div class="mx-auto mb-1.5 w-10 h-6 border border-brass bg-[#012169] relative overflow-hidden">
                   <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-2 bg-white"></div>
                   <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-2 bg-white"></div>
@@ -288,14 +284,12 @@
                 </p>
               </div>
 
-              <!-- Middle Bar Interior Atmosphere -->
               <div class="relative z-10 my-auto py-2 px-2 border-y border-brass/25 w-full bg-obsidian/45">
                 <p class="font-serif italic text-[11px] text-parchment/85">
                   Nearly 11,000 Pubs Visited.<br />One Very Unusual Career.
                 </p>
               </div>
 
-              <!-- Bottom Badge & Credits -->
               <div class="relative z-10 w-full">
                 <div class="mx-auto mb-2 w-4/5 border border-brass/80 bg-pubgreen py-1 px-2 shadow">
                   <p class="text-[6.5px] uppercase tracking-[0.2em] text-parchment">Includes</p>
@@ -398,7 +392,7 @@
 
       <div class="md:col-span-8 space-y-5 text-parchment/90 leading-relaxed text-base">
         <p>
-          <strong class="text-parchment font-medium">Julie Ryan</strong> (also writing as <strong class="text-parchment font-medium">J. E. Ryan</strong>) is a British author based in Derbyshire. Before turning full-time to storytelling, she earned an honours degree in Forensic Science and spent years working in molecular diagnostics—a scientific background that lends a sharp, observational realism to her fiction.
+          <strong class="text-parchment font-medium">Julie Ryan</strong> (also writing as <strong class="text-parchment font-medium">J. E. Ryan</strong>) is a British author based in Derbyshire. Before turning full-time to storytelling, she earned an honours degree in Forensic Science and spent years working in molecular diagnostics, a scientific background that lends a sharp, observational realism to her fiction.
         </p>
         <p>
           Under <strong class="text-parchment font-medium">Julie Ryan</strong>, she writes psychological thrillers and atmospheric horror focused on domestic unease, unreliable perception, and the quiet dread lurking beneath ordinary routines. Her debut thriller, <em class="text-parchment">In Good Company</em>, explores grief, isolation, and the chilling power of suggestion.
@@ -459,14 +453,23 @@
 
     function setIgcEdition(edition) {
       const cover = document.getElementById('igc-css-cover');
+      const realCover = document.getElementById('igc-real-cover');
       const btnHb = document.getElementById('btn-hb');
       const btnPb = document.getElementById('btn-pb');
 
       if (edition === 'paperback') {
+        if (realCover) {
+          realCover.style.display = '';
+          realCover.src = 'in-good-company-paperback.jpg';
+        }
         cover.className = 'w-full h-full flex flex-col justify-between p-5 text-center relative transition-colors duration-300 bg-gradient-to-b from-[#d8d3c8] via-[#c7c1b5] to-[#b5afa2] text-[#1a1816]';
         btnPb.className = 'px-2 py-0.5 border border-brass/50 text-brass bg-brass/10 cursor-pointer';
         btnHb.className = 'px-2 py-0.5 border border-brass/20 text-ash hover:text-parchment cursor-pointer';
       } else {
+        if (realCover) {
+          realCover.style.display = '';
+          realCover.src = 'in-good-company-hardback.jpg';
+        }
         cover.className = 'w-full h-full flex flex-col justify-between p-5 text-center relative transition-colors duration-300 bg-gradient-to-b from-[#2b090d] via-[#170507] to-[#26080c] text-[#e8dfd5]';
         btnHb.className = 'px-2 py-0.5 border border-brass/50 text-brass bg-brass/10 cursor-pointer';
         btnPb.className = 'px-2 py-0.5 border border-brass/20 text-ash hover:text-parchment cursor-pointer';
