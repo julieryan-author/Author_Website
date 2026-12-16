@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Julie Ryan &amp; J. E. Ryan | Author</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#12100e',
+            espresso: '#1a1613',
+            parchment: '#e8dfd5',
+            ash: '#a3988c',
+            brass: '#c29b61',
+            oxblood: '#5c1d24',
+            crimson: '#8a232e',
+            pubgreen: '#183629',
+            pubred: '#6e1d1b',
+            stonecover: '#c8c3b8',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            body: ['"Lora"', 'Georgia', 'serif'],
+            display: ['"Cinzel"', 'serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #12100e;
+      color: #e8dfd5;
+      font-family: 'Lora', Georgia, serif;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(92, 29, 36, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 75%, rgba(194, 155, 97, 0.08), transparent 48%),
+        linear-gradient(to bottom, #12100e, #171310 50%, #12100e);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .double-rule {
+      border-top: 1px solid rgba(194, 155, 97, 0.35);
+      border-bottom: 1px solid rgba(194, 155, 97, 0.15);
+      height: 5px;
+    }
+
+    .book-frame {
+      box-shadow:
+        -10px 14px 30px rgba(0, 0, 0, 0.78),
+        inset 3px 0 6px rgba(255, 255, 255, 0.12),
+        inset -2px 0 4px rgba(0, 0, 0, 0.65);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+
+    .book-frame:hover {
+      transform: translateY(-6px) rotate(-0.8deg);
+      box-shadow:
+        -14px 22px 40px rgba(0, 0, 0, 0.88),
+        0 0 25px rgba(194, 155, 97, 0.14);
+    }
+
+    .spine-crease {
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.45) 0%,
+        rgba(255, 255, 255, 0.14) 4%,
+        rgba(0, 0, 0, 0.35) 7%,
+        transparent 14%
+      );
+    }
+
+    .filter-tab.active {
+      color: #c29b61;
+      border-bottom-color: #c29b61;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-oxblood selection:text-parchment">
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-brass/20">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="#top" class="font-display text-lg tracking-[0.22em] text-parchment hover:text-brass transition-colors">
+        JULIE RYAN <span class="text-brass/60 mx-1">&amp;</span> J. E. RYAN
+      </a>
+      <nav class="flex items-center gap-7 text-xs uppercase tracking-[0.2em] text-ash">
+        <a href="#works" class="hover:text-brass transition-colors">The Works</a>
+        <a href="#about" class="hover:text-brass transition-colors">The Author</a>
+        <a href="#contact" class="hover:text-brass transition-colors">Correspondence</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative max-w-4xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-24 text-center">
+    <p class="font-display text-xs tracking-[0.35em] text-brass uppercase mb-5">
+      Psychological Thrillers &bull; Horror &bull; Non-Fiction
+    </p>
+    <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight text-parchment leading-[1.1] mb-6">
+      Dark Corners of the Mind,<br />
+      <span class="italic text-brass/90">Honest Stories from the Road.</span>
+    </h1>
+    <p class="max-w-2xl mx-auto text-ash text-base sm:text-lg leading-relaxed mb-10">
+      Two pen names under one roof. Psychological suspense and atmospheric dread written as <strong class="text-parchment font-medium">Julie Ryan</strong>, alongside candid British non-fiction crafted as <strong class="text-parchment font-medium">J. E. Ryan</strong>.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      <a href="#works" class="px-7 py-3 bg-oxblood hover:bg-crimson text-parchment border border-brass/40 text-xs uppercase tracking-[0.22em] transition-all">
+        Explore the Books
+      </a>
+      <a href="#contact" class="px-7 py-3 bg-transparent hover:bg-brass/10 text-brass border border-brass/40 text-xs uppercase tracking-[0.22em] transition-all">
+        Get in Touch
+      </a>
+    </div>
+
+    <div class="mt-20 flex items-center justify-center gap-4 text-brass/50">
+      <span class="h-px w-20 bg-brass/30"></span>
+      <span class="font-serif text-lg">&sect;</span>
+      <span class="h-px w-20 bg-brass/30"></span>
+    </div>
+  </section>
+
+  <!-- Bibliography / Books Section -->
+  <section id="works" class="max-w-5xl mx-auto px-6 py-12 md:py-16">
+    <div class="text-center mb-12">
+      <p class="font-display text-xs tracking-[0.3em] text-brass uppercase mb-2">Bibliography</p>
+      <h2 class="font-serif text-3xl sm:text-5xl text-parchment mb-6">Published &amp; Forthcoming Works</h2>
+
+      <!-- Filter Tabs -->
+      <div class="inline-flex border-b border-brass/20 gap-6 sm:gap-10 text-xs uppercase tracking-[0.2em]">
+        <button onclick="filterBooks('all', this)" class="filter-tab active pb-3 border-b-2 border-transparent text-ash hover:text-parchment transition-colors cursor-pointer">
+          All Works
+        </button>
+        <button onclick="filterBooks('fiction', this)" class="filter-tab pb-3 border-b-2 border-transparent text-ash hover:text-parchment transition-colors cursor-pointer">
+          Julie Ryan (Fiction)
+        </button>
+        <button onclick="filterBooks('nonfiction', this)" class="filter-tab pb-3 border-b-2 border-transparent text-ash hover:text-parchment transition-colors cursor-pointer">
+          J. E. Ryan (Non-Fiction)
+        </button>
+      </div>
+    </div>
+
+    <div class="space-y-16">
+
+      <!-- BOOK 1: In Good Company (Julie Ryan) -->
+      <article data-category="fiction" class="book-card bg-espresso/80 border border-brass/25 p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
+        <!-- Cover Column -->
+        <div class="md:col-span-4 flex flex-col items-center">
+          <div id="igc-frame" class="book-frame relative w-52 sm:w-56 aspect-[2/3] overflow-hidden border border-brass/30 bg-[#1c080a]">
+            <!-- Real cover image (displays automatically when in-good-company-cover.jpg is in the same folder) -->
+            <img src="in-good-company-cover.jpg" alt="In Good Company by Julie Ryan book cover" class="absolute inset-0 w-full h-full object-cover z-20" onerror="this.style.display='none'" />
+
+            <!-- Bespoke Edition Preview Cover (Hardback Crimson / Paperback Stone) -->
+            <div id="igc-css-cover" class="w-full h-full flex flex-col justify-between p-5 text-center relative transition-colors duration-300 bg-gradient-to-b from-[#2b090d] via-[#170507] to-[#26080c] text-[#e8dfd5]">
+              <div class="spine-crease absolute inset-0 pointer-events-none"></div>
+              <div class="absolute inset-2 border border-brass/35 pointer-events-none"></div>
+              <!-- Vertical red line accent -->
+              <div class="absolute top-0 bottom-0 right-[26%] w-[1.5px] bg-[#9c1c26]/80 pointer-events-none"></div>
+
+              <div class="relative z-10 pt-2">
+                <p class="text-[8.5px] tracking-[0.22em] uppercase leading-relaxed opacity-90">
+                  YOU CAN'T TRUST<br />WHAT YOU <span class="text-[#c92a36] font-bold">HEAR.</span><br />
+                  YOU CAN'T TRUST<br />WHAT YOU <span class="text-[#c92a36] font-bold">SEE.</span>
+                </p>
+              </div>
+
+              <div class="relative z-10 my-auto">
+                <h3 class="font-sans text-2xl sm:text-[26px] tracking-[0.2em] font-light leading-tight uppercase">
+                  IN<br />GOOD<br />COMPANY
+                </h3>
+                <!-- Keyhole Silhouette -->
+                <div class="mx-auto mt-3 w-7 flex flex-col items-center">
+                  <div class="w-4 h-4 rounded-full bg-[#090405] border border-[#9c1c26]/60 shadow-[0_0_10px_rgba(180,30,45,0.5)]"></div>
+                  <div class="w-5 h-6 -mt-1 bg-[#090405] border-x border-b border-[#9c1c26]/60" style="clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);"></div>
+                </div>
+              </div>
+
+              <div class="relative z-10 pb-1">
+                <p class="text-[7px] uppercase tracking-[0.26em] text-[#c92a36] font-semibold mb-1">A Psychological Thriller</p>
+                <p class="font-sans text-xs tracking-[0.28em] uppercase">JULIE RYAN</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Edition Cover Switcher -->
+          <div class="mt-3 flex items-center gap-2 text-[11px] text-ash">
+            <span>Preview:</span>
+            <button type="button" onclick="setIgcEdition('hardback')" id="btn-hb" class="px-2 py-0.5 border border-brass/50 text-brass bg-brass/10 cursor-pointer">Hardback</button>
+            <button type="button" onclick="setIgcEdition('paperback')" id="btn-pb" class="px-2 py-0.5 border border-brass/20 text-ash hover:text-parchment cursor-pointer">Paperback</button>
+          </div>
+        </div>
+
+        <!-- Book Details -->
+        <div class="md:col-span-8">
+          <div class="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.2em] text-brass mb-2">
+            <span>Julie Ryan</span>
+            <span>&bull;</span>
+            <span>Psychological Thriller</span>
+            <span>&bull;</span>
+            <span class="text-parchment/80">Out Now</span>
+          </div>
+          <h3 class="font-serif text-3xl sm:text-4xl text-parchment mb-1">In Good Company</h3>
+          <p class="font-serif italic text-brass/90 text-lg mb-5">
+            &ldquo;You can't trust what you hear. You can't trust what you see.&rdquo;
+          </p>
+
+          <div class="space-y-3 text-parchment/90 leading-relaxed text-sm sm:text-base mb-6">
+            <p>
+              When Imogen Clarke leaves London behind, she's hoping that a fresh start in a remote Cornish cottage will finally give her some peace. Eleven months after her sister's death, she's still struggling with guilt, grief and the memories she can't escape. Kestrel Cottage seems like the perfect place to disappear. Isolated, quiet and far removed from everything she's left behind.
+            </p>
+            <p>
+              <strong class="text-parchment font-medium">But something isn't right.</strong> Strange things begin happening inside the cottage. Objects move. Sounds come from empty rooms. And the more Imogen questions what she's experiencing, the more those around her seem convinced that she's losing her grip on reality.
+            </p>
+            <p>
+              Her landlord, Mr Abernathy, is always ready with an explanation. His concern seems genuine, his manner reassuring. Yet something about him leaves Imogen increasingly uneasy. The villagers are no better. Conversations stop when she enters a room. Warnings are delivered in half-whispered sentences. And nobody seems willing to talk about the woman who lived at Kestrel Cottage before her.
+            </p>
+            <p>
+              Abernathy says she moved away. <strong class="text-parchment font-medium">But Imogen discovers that the woman died.</strong> Now she's beginning to wonder what really happened at Kestrel Cottage, why everyone is so determined to keep the past buried, and whether the same thing is happening to her.
+            </p>
+            <p class="italic text-brass/90">
+              Because sometimes the most frightening thing isn't what you hear in the dark. It's what people are prepared to make you believe.
+            </p>
+          </div>
+
+          <!-- Amazon Buy Links -->
+          <div class="pt-4 border-t border-brass/20">
+            <p class="text-[11px] uppercase tracking-[0.22em] text-ash mb-3">Available on Amazon UK:</p>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="https://www.amazon.co.uk/dp/B0HQXFD792" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 bg-oxblood hover:bg-crimson text-parchment border border-brass/40 text-xs uppercase tracking-[0.18em] transition-colors">
+                <span>Kindle Edition</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="https://www.amazon.co.uk/dp/B0HQZB3P2V" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 bg-transparent hover:bg-brass/15 text-brass border border-brass/40 text-xs uppercase tracking-[0.18em] transition-colors">
+                <span>Paperback</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="https://amzn.eu/d/0ieaK01e" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 bg-transparent hover:bg-brass/15 text-brass border border-brass/40 text-xs uppercase tracking-[0.18em] transition-colors">
+                <span>Hardback</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BOOK 2: The Great British Pub Crawl (J. E. Ryan) -->
+      <article data-category="nonfiction" class="book-card bg-espresso/80 border border-brass/25 p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
+        <!-- Cover Column -->
+        <div class="md:col-span-4 flex flex-col items-center">
+          <div class="book-frame relative w-52 sm:w-56 aspect-[2/3] overflow-hidden border border-brass/30 bg-[#24160e]">
+            <!-- Real cover image (displays automatically when pub-crawl-cover.jpg is in the same folder) -->
+            <img src="pub-crawl-cover.jpg" alt="The Great British Pub Crawl by Dale Harvey, written by J. E. Ryan" class="absolute inset-0 w-full h-full object-cover z-20" onerror="this.style.display='none'" />
+
+            <!-- Bespoke Fallback Cover matching the Pub Sign design -->
+            <div class="w-full h-full bg-gradient-to-b from-[#3d2514] via-[#2b190e] to-[#170d07] p-4 flex flex-col justify-between items-center text-center relative">
+              <div class="spine-crease absolute inset-0 pointer-events-none"></div>
+
+              <!-- Pub Sign Plaque -->
+              <div class="relative z-10 w-full mt-1 rounded-t-full border-2 border-brass/80 bg-pubgreen px-2 pt-3 pb-2 shadow-lg">
+                <!-- Union Jack Mini Emblem -->
+                <div class="mx-auto mb-1.5 w-10 h-6 border border-brass bg-[#012169] relative overflow-hidden">
+                  <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-2 bg-white"></div>
+                  <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-2 bg-white"></div>
+                  <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-1 bg-[#C8102E]"></div>
+                  <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-1 bg-[#C8102E]"></div>
+                </div>
+                <p class="font-display text-[7px] tracking-[0.2em] text-brass uppercase">The Great British</p>
+                <div class="my-1 py-1 px-1 bg-pubred border border-brass/80 rounded-sm shadow">
+                  <h3 class="font-serif text-base font-bold tracking-[0.12em] text-parchment leading-none">PUB CRAWL</h3>
+                </div>
+                <p class="font-serif italic text-[9px] text-parchment/90 leading-tight mt-1">
+                  How to Become a<br />Professional Pub Crawler
+                </p>
+              </div>
+
+              <!-- Middle Bar Interior Atmosphere -->
+              <div class="relative z-10 my-auto py-2 px-2 border-y border-brass/25 w-full bg-obsidian/45">
+                <p class="font-serif italic text-[11px] text-parchment/85">
+                  Nearly 11,000 Pubs Visited.<br />One Very Unusual Career.
+                </p>
+              </div>
+
+              <!-- Bottom Badge & Credits -->
+              <div class="relative z-10 w-full">
+                <div class="mx-auto mb-2 w-4/5 border border-brass/80 bg-pubgreen py-1 px-2 shadow">
+                  <p class="text-[6.5px] uppercase tracking-[0.2em] text-parchment">Includes</p>
+                  <p class="font-serif text-xs font-bold text-parchment bg-pubred/90 my-0.5 py-0.5 border-y border-brass/50">300 PUBS</p>
+                  <p class="text-[6.5px] uppercase tracking-[0.18em] text-parchment">You Must Visit</p>
+                </div>
+                <p class="font-serif text-sm font-bold tracking-[0.1em] text-parchment uppercase leading-none">By DALE HARVEY</p>
+                <p class="font-serif text-[9px] text-parchment/85 mt-0.5">Written by J. E. Ryan</p>
+              </div>
+            </div>
+          </div>
+          <p class="mt-2.5 text-[11px] text-ash/80 text-center">Place <code class="text-brass">pub-crawl-cover.jpg</code> in folder to display photo cover</p>
+        </div>
+
+        <!-- Book Details -->
+        <div class="md:col-span-8">
+          <div class="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.2em] text-brass mb-2">
+            <span>Written by J. E. Ryan</span>
+            <span>&bull;</span>
+            <span>Non-Fiction &amp; Travel</span>
+            <span>&bull;</span>
+            <span class="text-parchment/80">#1 Category Bestseller</span>
+          </div>
+          <h3 class="font-serif text-3xl sm:text-4xl text-parchment mb-1">The Great British Pub Crawl</h3>
+          <p class="font-serif italic text-brass/90 text-lg mb-5">
+            How to Become a Professional Pub Crawler &mdash; By Dale Harvey, Written by J. E. Ryan
+          </p>
+
+          <div class="space-y-3 text-parchment/90 leading-relaxed text-sm sm:text-base mb-6">
+            <p class="font-display text-xs tracking-[0.18em] text-brass uppercase">
+              Nearly 11,000 pubs visited. One man. One very unusual career.
+            </p>
+            <p>
+              How does a love of pubs turn into a full-time job? And what really happens behind the scenes of a professional pub crawl?
+            </p>
+            <p>
+              In this candid, funny and occasionally outrageous account, Dale Harvey takes you on the road, sharing the highs, lows and unforgettable characters behind <em class="text-parchment">The Great British Pub Crawl</em>. From brilliant landlords, loyal locals and pub-loving dogs to disastrous visits, historic interiors and independent breweries, Dale explores what makes a great pub, why local pubs matter, and why Britain's pub culture is worth celebrating and protecting.
+            </p>
+            <p>
+              You'll also find practical advice for planning your own pub crawl, ideas for destinations worth exploring, and a hand-picked guide to <strong class="text-parchment font-medium">300 pubs</strong> Dale has personally visited and believes deserve a place on your must-visit list.
+            </p>
+          </div>
+
+          <!-- Amazon Buy Link -->
+          <div class="pt-4 border-t border-brass/20">
+            <p class="text-[11px] uppercase tracking-[0.22em] text-ash mb-3">Available on Amazon UK:</p>
+            <div class="flex flex-wrap items-center gap-4">
+              <a href="https://www.amazon.co.uk/Great-British-Pub-Crawl-Professional/dp/B0HS7SZC5K" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-oxblood hover:bg-crimson text-parchment border border-brass/40 text-xs uppercase tracking-[0.2em] transition-colors">
+                <span>Buy on Amazon UK</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Forthcoming Shelf -->
+      <div class="pt-4">
+        <div class="flex items-center gap-4 mb-6">
+          <h4 class="font-display text-xs tracking-[0.3em] text-brass uppercase">Forthcoming Works</h4>
+          <span class="h-px flex-1 bg-brass/20"></span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div data-category="fiction" class="book-card bg-espresso/40 border border-brass/15 p-6">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-brass mb-1">Julie Ryan &bull; Horror</p>
+            <h5 class="font-serif text-2xl text-parchment mb-2">The Quiet Doctor</h5>
+            <p class="text-sm text-ash leading-relaxed">
+              A chilling new horror novel currently in development. Further details and release dates coming soon.
+            </p>
+          </div>
+
+          <div data-category="nonfiction" class="book-card bg-espresso/40 border border-brass/15 p-6">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-brass mb-1">J. E. Ryan &bull; Non-Fiction</p>
+            <h5 class="font-serif text-2xl text-parchment mb-2">Last Orders</h5>
+            <p class="text-sm text-ash italic leading-relaxed">
+              To be revealed
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="max-w-4xl mx-auto px-6 my-12">
+    <div class="double-rule"></div>
+  </div>
+
+  <!-- Author Bio Section -->
+  <section id="about" class="max-w-4xl mx-auto px-6 py-12 md:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+      <div class="md:col-span-4">
+        <p class="font-display text-xs tracking-[0.3em] text-brass uppercase mb-2">Biography</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-parchment mb-4">About the Author</h2>
+        <div class="border-l-2 border-brass/40 pl-4 py-1 text-sm italic text-ash">
+          &ldquo;A forensic eye for human motive, whether behind a locked door or across a crowded bar.&rdquo;
+        </div>
+      </div>
+
+      <div class="md:col-span-8 space-y-5 text-parchment/90 leading-relaxed text-base">
+        <p>
+          <strong class="text-parchment font-medium">Julie Ryan</strong> (also writing as <strong class="text-parchment font-medium">J. E. Ryan</strong>) is a British author based in Derbyshire. Before turning full-time to storytelling, she earned an honours degree in Forensic Science and spent years working in molecular diagnostics—a scientific background that lends a sharp, observational realism to her fiction.
+        </p>
+        <p>
+          Under <strong class="text-parchment font-medium">Julie Ryan</strong>, she writes psychological thrillers and atmospheric horror focused on domestic unease, unreliable perception, and the quiet dread lurking beneath ordinary routines. Her debut thriller, <em class="text-parchment">In Good Company</em>, explores grief, isolation, and the chilling power of suggestion.
+        </p>
+        <p>
+          Writing as <strong class="text-parchment font-medium">J. E. Ryan</strong>, she brings the same eye for human character and detail to non-fiction, debuting at #1 in its Amazon category with <em class="text-parchment">The Great British Pub Crawl</em> alongside Dale Harvey. When she isn't drafting manuscripts, she builds miniature horror dioramas from scratch and spends quiet afternoons with her two French Bulldogs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Correspondence / Email Section -->
+  <section id="contact" class="max-w-3xl mx-auto px-6 py-16 md:py-24 text-center">
+    <div class="bg-espresso/90 border border-brass/30 p-8 sm:p-12 relative">
+      <div class="absolute inset-2 border border-brass/10 pointer-events-none"></div>
+
+      <p class="font-display text-xs tracking-[0.3em] text-brass uppercase mb-3">Correspondence</p>
+      <h2 class="font-serif text-3xl sm:text-4xl text-parchment mb-4">Write to the Author</h2>
+      <p class="text-ash max-w-lg mx-auto text-sm sm:text-base leading-relaxed mb-8">
+        For reader notes, press and media inquiries, rights questions, or review copy requests regarding either <strong class="text-parchment font-normal">Julie Ryan</strong> or <strong class="text-parchment font-normal">J. E. Ryan</strong>, please get in touch directly by email.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 relative z-10">
+        <a id="author-email-link" href="mailto:julieryan.author1@gmail.com" class="px-7 py-3.5 bg-oxblood hover:bg-crimson text-parchment border border-brass/40 text-xs uppercase tracking-[0.22em] transition-all">
+          julieryan.author1@gmail.com
+        </a>
+
+        <button onclick="copyEmail()" type="button" class="px-5 py-3.5 bg-transparent hover:bg-brass/10 text-brass border border-brass/30 text-xs uppercase tracking-[0.2em] transition-all cursor-pointer">
+          <span id="copy-label">Copy Address</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-brass/20 py-10 px-6 text-center text-xs text-ash tracking-[0.15em]">
+    <p class="mb-2 text-parchment/80">&copy; <span id="year"></span> Julie Ryan &amp; J. E. Ryan. All Rights Reserved.</p>
+    <p class="text-ash/60">Derbyshire, United Kingdom</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function filterBooks(category, clickedTab) {
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      clickedTab.classList.add('active');
+
+      document.querySelectorAll('.book-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function setIgcEdition(edition) {
+      const cover = document.getElementById('igc-css-cover');
+      const btnHb = document.getElementById('btn-hb');
+      const btnPb = document.getElementById('btn-pb');
+
+      if (edition === 'paperback') {
+        cover.className = 'w-full h-full flex flex-col justify-between p-5 text-center relative transition-colors duration-300 bg-gradient-to-b from-[#d8d3c8] via-[#c7c1b5] to-[#b5afa2] text-[#1a1816]';
+        btnPb.className = 'px-2 py-0.5 border border-brass/50 text-brass bg-brass/10 cursor-pointer';
+        btnHb.className = 'px-2 py-0.5 border border-brass/20 text-ash hover:text-parchment cursor-pointer';
+      } else {
+        cover.className = 'w-full h-full flex flex-col justify-between p-5 text-center relative transition-colors duration-300 bg-gradient-to-b from-[#2b090d] via-[#170507] to-[#26080c] text-[#e8dfd5]';
+        btnHb.className = 'px-2 py-0.5 border border-brass/50 text-brass bg-brass/10 cursor-pointer';
+        btnPb.className = 'px-2 py-0.5 border border-brass/20 text-ash hover:text-parchment cursor-pointer';
+      }
+    }
+
+    function copyEmail() {
+      const email = 'julieryan.author1@gmail.com';
+      navigator.clipboard.writeText(email).then(() => {
+        const label = document.getElementById('copy-label');
+        label.textContent = 'Copied to Clipboard';
+        setTimeout(() => {
+          label.textContent = 'Copy Address';
+        }, 2500);
+      });
+    }
+  </script>
+</body>
+</html>
